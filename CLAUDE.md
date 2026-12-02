@@ -51,10 +51,11 @@ Notable Gemfile pins (see comments in `Gemfile` for the reasons/advisories):
   `.markdownlint.json` (default rules, with `line-length` disabled). Run locally with any markdownlint-cli
   compatible tool against that config if you want to check before pushing.
 - **Spellcheck** (`.github/workflows/spellcheck.yml`) — runs `rojopolis/spellcheck-github-actions`
-  (pyspelling + aspell, English) against all `**/*.md`, using `.spellcheck.yaml` as config. Code/pre blocks
-  are excluded from spellchecking. Unknown-but-valid words (proper nouns, project-specific terms, etc.) go
-  in `.wordlist.txt` — add new terms there alphabetically rather than rewording the spec to dodge a false
-  positive.
+  (pyspelling + aspell, English) against all `**/*.md` except `CLAUDE.md` (excluded in `.spellcheck.yaml`,
+  since it's guidance for Claude Code, not user-facing spec prose), using `.spellcheck.yaml` as config.
+  Code/pre blocks are excluded from spellchecking. Unknown-but-valid words (proper nouns, project-specific
+  terms, etc.) go in `.wordlist.txt` — add new terms there alphabetically rather than rewording the spec to
+  dodge a false positive.
 
 Both workflows pin actions to a commit SHA with a version comment (e.g. `actions/checkout@<sha> # v7.0.1`)
 — when bumping via Dependabot or by hand, update both the SHA and the trailing version comment together.
